@@ -1,0 +1,27 @@
+type Query {
+  companies: [Company!]!
+  pickups: [Pickup!]!
+  timeEntries: [TimeEntry!]!
+  invoices: [Invoice!]!
+}
+
+type Mutation {
+  addCompany(input: AddCompanyInput!): Company!
+  addPickup(input: AddPickupInput!): Pickup!
+  markPickupDone(pickupId: ID!): Pickup!
+  clockIn(input: ClockInInput!): TimeEntry!
+  clockOut(input: ClockOutInput!): TimeEntry!
+  addInvoice(input: AddInvoiceInput!): Invoice!
+  markInvoicePaid(invoiceId: ID!): Invoice!
+}
+
+type Company { id: ID!, name: String! }
+type Pickup { id: ID!, companyId: ID!, pickupDate: String!, status: String! }
+type TimeEntry { id: ID!, pickupId: ID!, startTime: String!, endTime: String }
+type Invoice { id: ID!, companyId: ID!, amount: Float!, status: String! }
+
+input AddCompanyInput { name: String! }
+input AddPickupInput { companyId: ID!, pickupDate: String! }
+input ClockInInput { pickupId: ID!, startTime: String! }
+input ClockOutInput { timeEntryId: ID!, endTime: String! }
+input AddInvoiceInput { companyId: ID!, amount: Float! }

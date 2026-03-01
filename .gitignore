@@ -1,0 +1,13 @@
+# backend
+backend/target/
+backend/*.log
+backend/simplewaste*
+backend/.idea/
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+*.iml
